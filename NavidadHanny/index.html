@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17231e">
+
+    <title>Una Navidad para Hannah ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="scene" id="scene">
+
+    <!-- =================================
+         CABAÑA
+    ================================== -->
+
+    <div class="cabin">
+
+        <!-- Ventana -->
+
+        <div class="window">
+            <div class="moon"></div>
+            <div class="snow"></div>
+        </div>
+
+        <!-- Cuadros -->
+
+        <div class="wall-frame frame-left">
+            <div class="frame-art">
+                <span>❄</span>
+                <small>Winter memories</small>
+            </div>
+        </div>
+
+        <div class="wall-frame frame-right">
+            <div class="frame-art">
+                <span>♡</span>
+                <small>Warm wishes</small>
+            </div>
+        </div>
+
+        <!-- Corona navideña -->
+
+        <div class="christmas-wreath">
+            <span>🎀</span>
+        </div>
+
+        <!-- Repisa -->
+
+        <div class="wall-shelf">
+            <span>📚</span>
+            <span>🕯️</span>
+            <span>🌿</span>
+        </div>
+
+        <!-- Luces de pared -->
+
+        <div class="wall-lights">
+            <span>✦</span>
+            <span>✦</span>
+            <span>✦</span>
+            <span>✦</span>
+            <span>✦</span>
+            <span>✦</span>
+        </div>
+
+        <!-- Chimenea -->
+
+        <div class="fireplace">
+            <div class="fire"></div>
+        </div>
+
+        <!-- Piso -->
+
+        <div class="floor"></div>
+        <div class="rug"></div>
+
+        <!-- =================================
+             ÁRBOL NAVIDEÑO
+        ================================== -->
+
+        <div class="tree-area" id="treeArea">
+
+            <div class="tree">
+
+                <!-- La estrella permanece oculta -->
+
+                <div class="tree-star" id="treeStar">★</div>
+
+                <div class="tree-layer layer-1"></div>
+                <div class="tree-layer layer-2"></div>
+                <div class="tree-layer layer-3"></div>
+
+                <div class="trunk"></div>
+
+                <div class="lights"></div>
+
+                <!-- Esferas -->
+
+                <button class="ornament ornament-1"
+                        data-message="0"
+                        aria-label="Primera esfera">✦</button>
+
+                <button class="ornament ornament-2"
+                        data-message="1"
+                        aria-label="Segunda esfera">✦</button>
+
+                <button class="ornament ornament-3"
+                        data-message="2"
+                        aria-label="Tercera esfera">✦</button>
+
+                <button class="ornament ornament-4"
+                        data-message="3"
+                        aria-label="Cuarta esfera">✦</button>
+
+                <button class="ornament ornament-5"
+                        data-message="4"
+                        aria-label="Quinta esfera">✦</button>
+
+                <div class="tree-garland"></div>
+
+            </div>
+
+            <!-- Regalo -->
+
+            <div class="gift" id="gift">
+
+                <div class="gift-box">
+                    <div class="gift-ribbon"></div>
+                    <div class="gift-bow"></div>
+                </div>
+
+                <p>Para ti ❤️</p>
+
+            </div>
+
+            <!-- Carta física -->
+
+            <div class="letter" id="letter">
+
+                <div class="letter-paper">
+                    <span>💌</span>
+                    <p>Una carta para ti</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =================================
+         PRESENTACIÓN INICIAL
+    ================================== -->
+
+    <div class="intro" id="intro">
+
+        <h1>Una pequeña sorpresa para ti</h1>
+
+        <p>
+            Preparé algo que me gustaría
+            que descubrieras...
+        </p>
+
+        <button class="main-button" id="startButton">
+            Siguiente
+        </button>
+
+    </div>
+
+    <!-- =================================
+         INSTRUCCIÓN DE LAS ESFERAS
+    ================================== -->
+
+    <div class="instruction" id="instruction">
+
+        <h2>¿Quieres saber lo que me gusta de ti?</h2>
+
+        <p>Selecciona las esferas del árbol...</p>
+
+        <span id="counter">0 de 5 descubiertas</span>
+
+    </div>
+
+    <!-- =================================
+         MENSAJE DE CADA ESFERA
+    ================================== -->
+
+    <div class="message-modal" id="messageModal">
+
+        <div class="message-card">
+
+            <span class="small-star">✦</span>
+
+            <p id="messageText"></p>
+
+            <button class="main-button" id="closeMessage">
+                Continuar
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- =================================
+         INSTRUCCIÓN DEL REGALO
+    ================================== -->
+
+    <div class="gift-instruction" id="giftInstruction">
+
+        <h2>Hay algo más para ti...</h2>
+
+        <p>
+            Creo que todavía queda una sorpresa
+            debajo del árbol.
+        </p>
+
+    </div>
+
+    <!-- =================================
+         INSTRUCCIÓN DE LA CARTA
+    ================================== -->
+
+    <div class="letter-instruction" id="letterInstruction">
+
+        <h2>Una última cosita...</h2>
+
+        <p>
+            Hay algo dentro de ese regalo
+            que quiero que leas.
+        </p>
+
+    </div>
+
+    <!-- =================================
+         CARTA ABIERTA
+    ================================== -->
+
+    <div class="letter-modal" id="letterModal">
+
+        <div class="letter-content">
+
+            <div class="letter-decoration">❄</div>
+
+            <h2>Feliz Navidad, Hanny.</h2>
+
+            <div class="letter-body">
+
+                <p>
+                    Te extraño muchísimo linda, por eso quería
+                    hacerte algo como esto. Espero que te
+                    guste mucho y que tengas el tiempo de
+                    leerlo. 
+                </p> 
+
+                <p> 
+                    Creo que ya has escuchado miles de veces que me gustas,
+                    pero me gustaría explicarte el porqué 
+                </p>
+
+                <p>
+                    Me gustas porque encuentro algo especial
+                    en ti que quiero descubrir. Porque no
+                    necesito que tengas un buen o mal día
+                    para querer hacerte uno bonito. Porque
+                    me emociona compartir cada momento de
+                    mi vida contigo, aunque para los demás
+                    puedan parecer detalles muy pequeños.
+                </p>
+
+                <p>
+                    Me gustas porque, aunque a veces pienso
+                    demasiado las cosas, cuando se trata
+                    de ti siempre tengo muchas razones
+                    para intentarlo.
+                </p>
+
+                <p>
+                    No busco que seas perfecta, aunque ya
+                    lo seas para mí. Busco conocerte mejor
+                    y hacerte compañía cada que me lo permitas.
+                </p>
+
+                <p>
+                    Si tuviera que decírtelo de la forma
+                    más corta posible, te diría que me
+                    gustas porque, entre tantas cosas en
+                    las que puedo pensar durante mi día,
+                    siempre te llevas el primer lugar.
+                </p>
+
+                <p>
+                    Tú también cambiaste mi mundo y quiero
+                    dedicártelo con todo mi corazón.
+                </p>
+
+            </div>
+
+            <button class="main-button" id="finishLetter">
+                Siguiente
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- =================================
+         MENSAJE FINAL
+    ================================== -->
+
+    <div class="final-scene" id="finalScene">
+
+        <div class="final-message">
+
+            <p>
+                Te quiero muchisimo, y quiero que seas la estrella sobre el árbol
+                de mi siguiente Navidad.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

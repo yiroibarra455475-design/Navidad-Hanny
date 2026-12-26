@@ -1,0 +1,1309 @@
+/* =====================================
+   CONFIGURACIÓN GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111a16;
+    color: #fff4df;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 580px;
+    overflow: hidden;
+    background: #192720;
+}
+
+/* =====================================
+   CABAÑA
+===================================== */
+
+.cabin {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 65%,
+            #57432f 0%,
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            #26352e,
+            #49372c 75%,
+            #34271e
+        );
+}
+
+/* Oscurecimiento de la cabaña al final */
+
+.cabin::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 8, 6, 0.82);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 3s ease;
+    z-index: 10;
+}
+
+.scene.ending .cabin::after {
+    opacity: 1;
+}
+
+/* =====================================
+   VENTANA
+===================================== */
+
+.window {
+    position: absolute;
+    width: 220px;
+    height: 260px;
+    top: 8%;
+    left: 12%;
+
+    border: 12px solid #513a2b;
+
+    background:
+        linear-gradient(
+            #182c3a,
+            #84939a
+        );
+
+    box-shadow:
+        inset 0 0 30px #d8e9ed33,
+        0 0 20px #0008;
+
+    z-index: 2;
+}
+
+.window::before,
+.window::after {
+    content: "";
+    position: absolute;
+    background: #513a2b;
+}
+
+.window::before {
+    width: 9px;
+    height: 100%;
+    left: 50%;
+}
+
+.window::after {
+    height: 9px;
+    width: 100%;
+    top: 50%;
+}
+
+.moon {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    background: #f6e9c2;
+    border-radius: 50%;
+    top: 35px;
+    right: 35px;
+    box-shadow: 0 0 35px #fff1bb;
+}
+
+/* Nieve exterior */
+
+.snow {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        radial-gradient(#ffffff 1.5px, transparent 2px),
+        radial-gradient(#ffffff 1px, transparent 2px),
+        radial-gradient(#ffffff 2px, transparent 3px);
+
+    background-size:
+        65px 65px,
+        90px 90px,
+        120px 120px;
+
+    animation: snowfall 9s linear infinite;
+}
+
+@keyframes snowfall {
+    from {
+        background-position: 0 0, 20px 0, 50px 0;
+    }
+
+    to {
+        background-position: 30px 300px, 70px 400px, 90px 500px;
+    }
+}
+
+/* =====================================
+   CUADROS DE PARED
+===================================== */
+
+.wall-frame {
+    position: absolute;
+    width: 105px;
+    height: 135px;
+    top: 43%;
+
+    background: #543725;
+    border: 7px solid #98704b;
+
+    box-shadow: 0 5px 15px #0008;
+
+    z-index: 2;
+    padding: 7px;
+}
+
+.frame-left {
+    left: 8%;
+}
+
+.frame-right {
+    right: 8%;
+    top: 12%;
+    transform: rotate(3deg);
+}
+
+.frame-art {
+    height: 100%;
+    background: linear-gradient(
+        145deg,
+        #d4b88b,
+        #8e7050
+    );
+
+    color: #fff1d4;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    text-align: center;
+}
+
+.frame-art span {
+    font-size: 35px;
+}
+
+.frame-art small {
+    font-family: 'Playfair Display', serif;
+    font-size: 10px;
+}
+
+/* =====================================
+   CORONA NAVIDEÑA
+===================================== */
+
+.christmas-wreath {
+    position: absolute;
+    top: 12%;
+    right: 30%;
+
+    width: 90px;
+    height: 90px;
+
+    border: 12px dotted #285b36;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        transparent 40%,
+        #1c4c30 45%
+    );
+
+    box-shadow: 0 0 15px #e6bb5544;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 27px;
+    z-index: 2;
+}
+
+/* =====================================
+   REPISA
+===================================== */
+
+.wall-shelf {
+    position: absolute;
+    left: 8%;
+    bottom: 28%;
+
+    width: 175px;
+    height: 12px;
+
+    background: linear-gradient(
+        #a77c50,
+        #65432c
+    );
+
+    border: 2px solid #c19765;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+
+    padding-bottom: 13px;
+
+    font-size: 24px;
+    z-index: 2;
+
+    box-shadow: 0 5px 10px #0007;
+}
+
+/* =====================================
+   LUCES DECORATIVAS
+===================================== */
+
+.wall-lights {
+    position: absolute;
+    top: 4%;
+    left: 25%;
+    width: 50%;
+
+    display: flex;
+    justify-content: space-around;
+
+    color: #f5d88b;
+    font-size: 19px;
+
+    text-shadow: 0 0 12px #ffdb70;
+
+    animation: wallGlow 2s infinite alternate;
+}
+
+@keyframes wallGlow {
+    from {
+        opacity: .5;
+        filter: brightness(.8);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1.5);
+    }
+}
+
+/* =====================================
+   CHIMENEA
+===================================== */
+
+.fireplace {
+    position: absolute;
+    width: 230px;
+    height: 180px;
+
+    right: 10%;
+    bottom: 20%;
+
+    background: #35251e;
+
+    border: 15px solid #654733;
+    border-radius: 8px;
+
+    z-index: 2;
+}
+
+.fireplace::before {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    background: #100e0c;
+}
+
+.fire {
+    position: absolute;
+    width: 65px;
+    height: 90px;
+
+    bottom: 15px;
+    left: 65px;
+
+    background: linear-gradient(
+        #ffef8a,
+        #ff8b27,
+        #bd3d16
+    );
+
+    border-radius: 50% 50% 30% 30%;
+
+    filter: blur(8px);
+
+    animation: fire 1s infinite alternate;
+}
+
+@keyframes fire {
+    from {
+        transform: scale(.9);
+        opacity: .7;
+    }
+
+    to {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* =====================================
+   PISO
+===================================== */
+
+.floor {
+    position: absolute;
+    height: 23%;
+    bottom: 0;
+    width: 100%;
+
+    background: linear-gradient(
+        #674a32,
+        #34251d
+    );
+
+    border-top: 12px solid #805a3b;
+}
+
+.rug {
+    position: absolute;
+    width: 420px;
+    height: 110px;
+
+    bottom: 5%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+    background: #754334;
+    opacity: .8;
+
+    border: 5px solid #a77b53;
+}
+
+/* =====================================
+   ÁRBOL NAVIDEÑO
+===================================== */
+
+.tree-area {
+    position: absolute;
+
+    width: 400px;
+    height: 570px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
+
+    transition: transform 1.8s cubic-bezier(.2,.8,.2,1);
+
+    z-index: 12;
+}
+
+.tree {
+    position: absolute;
+    width: 340px;
+    height: 490px;
+
+    left: 50%;
+    bottom: 0;
+
+    transform: translateX(-50%);
+}
+
+/* Capas del árbol */
+
+.tree-layer {
+    position: absolute;
+
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 0;
+    height: 0;
+
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #174a32;
+
+    filter: drop-shadow(0 5px 4px #091b12);
+}
+
+.layer-1 {
+    top: 90px;
+
+    border-left-width: 105px;
+    border-right-width: 105px;
+    border-bottom-width: 170px;
+}
+
+.layer-2 {
+    top: 165px;
+
+    border-left-width: 145px;
+    border-right-width: 145px;
+    border-bottom-width: 190px;
+}
+
+.layer-3 {
+    top: 255px;
+
+    border-left-width: 175px;
+    border-right-width: 175px;
+    border-bottom-width: 190px;
+}
+
+/* Tronco */
+
+.trunk {
+    position: absolute;
+    width: 65px;
+    height: 90px;
+
+    background: #70472e;
+
+    left: 50%;
+    bottom: 0;
+
+    transform: translateX(-50%);
+}
+
+/* =====================================
+   ESTRELLA OCULTA
+===================================== */
+
+.tree-star {
+    position: absolute;
+
+    top: 5px;
+    left: 50%;
+
+    transform: translateX(-50%) scale(0);
+
+    z-index: 5;
+
+    color: #fff4b0;
+    font-size: 65px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    text-shadow: 0 0 15px #f9d977;
+
+    transition: all 2s ease;
+}
+
+.tree-star.bright {
+    visibility: visible;
+    opacity: 1;
+
+    transform: translateX(-50%) scale(1.65);
+
+    color: #fff4b0;
+
+    text-shadow:
+        0 0 15px #fff,
+        0 0 35px #ffdc65,
+        0 0 70px #ffc83d,
+        0 0 120px #ffcf4e,
+        0 0 180px #ffcf4e;
+
+    animation: starPulse 1.5s infinite alternate;
+}
+
+@keyframes starPulse {
+    from {
+        filter: brightness(1);
+    }
+
+    to {
+        filter: brightness(2);
+    }
+}
+
+/* =====================================
+   LUCES DEL ÁRBOL
+===================================== */
+
+.lights {
+    position: absolute;
+    inset: 120px 35px 60px;
+
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(#ffd86a 2px, transparent 4px),
+        radial-gradient(#fff2a3 2px, transparent 4px);
+
+    background-size: 45px 55px, 65px 70px;
+
+    opacity: .8;
+
+    animation: treeLights 2s infinite alternate;
+}
+
+@keyframes treeLights {
+    from {
+        opacity: .55;
+        filter: brightness(.8);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1.5);
+    }
+}
+
+/* =====================================
+   ESFERAS
+===================================== */
+
+.ornament {
+    position: absolute;
+
+    width: 36px;
+    height: 36px;
+
+    border-radius: 50%;
+
+    border: 2px solid #f7d88a;
+
+    background: radial-gradient(
+        circle at 30% 25%,
+        #fff1c6,
+        #c94b45 55%,
+        #6c171c
+    );
+
+    color: #fff5c8;
+
+    cursor: pointer;
+
+    z-index: 6;
+
+    font-size: 13px;
+
+    box-shadow: 0 0 15px #e9b55b88;
+
+    transition: .3s;
+}
+
+.ornament:hover {
+    transform: scale(1.25);
+    box-shadow: 0 0 25px #fff2a3;
+}
+
+.ornament.selected {
+    background: radial-gradient(
+        circle,
+        #fff8c4,
+        #e6b84b
+    );
+
+    box-shadow: 0 0 25px #ffe38b;
+}
+
+.ornament:focus-visible {
+    outline: 3px solid #fff2a3;
+    outline-offset: 5px;
+}
+
+.ornament-1 {
+    top: 170px;
+    left: 85px;
+}
+
+.ornament-2 {
+    top: 225px;
+    right: 75px;
+}
+
+.ornament-3 {
+    top: 300px;
+    left: 145px;
+}
+
+.ornament-4 {
+    top: 365px;
+    right: 70px;
+}
+
+.ornament-5 {
+    top: 400px;
+    left: 80px;
+}
+
+/* Guirnalda */
+
+.tree-garland {
+    position: absolute;
+
+    inset: 100px 30px 50px;
+
+    border-radius: 50%;
+
+    border-bottom: 3px dotted #f4d57a;
+
+    transform: rotate(-15deg);
+
+    opacity: .7;
+
+    pointer-events: none;
+}
+
+/* =====================================
+   REGALO
+===================================== */
+
+.gift {
+    position: absolute;
+
+    width: 120px;
+    bottom: 8px;
+    left: 50%;
+
+    transform: translateX(-50%) scale(0);
+
+    cursor: pointer;
+
+    z-index: 8;
+
+    opacity: 0;
+
+    transition: 1s;
+
+    text-align: center;
+}
+
+.gift.visible {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+}
+
+.gift-box {
+    position: relative;
+
+    width: 90px;
+    height: 75px;
+
+    margin: auto;
+
+    background: #a52f38;
+
+    border: 2px solid #e6bb69;
+
+    box-shadow: 0 0 20px #e9bd5c77;
+}
+
+.gift-ribbon {
+    position: absolute;
+
+    left: 36px;
+
+    width: 15px;
+    height: 100%;
+
+    background: #e9c16a;
+}
+
+.gift-bow {
+    position: absolute;
+
+    width: 50px;
+    height: 20px;
+
+    top: -16px;
+    left: 18px;
+
+    border: 6px solid #e9c16a;
+
+    border-radius: 50%;
+}
+
+.gift p {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #fff0ce;
+}
+
+/* =====================================
+   CARTA FÍSICA
+===================================== */
+
+.letter {
+    position: absolute;
+
+    left: 50%;
+    bottom: 80px;
+
+    transform: translateX(-50%) scale(0);
+
+    opacity: 0;
+
+    cursor: pointer;
+
+    transition: 1s;
+
+    z-index: 9;
+}
+
+.letter.visible {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+}
+
+.letter-paper {
+    width: 145px;
+    height: 100px;
+
+    background: #f4e5c5;
+
+    color: #6a4931;
+
+    border: 3px solid #d6b77d;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 0 25px #ffe4a5;
+}
+
+.letter-paper span {
+    font-size: 28px;
+}
+
+.letter-paper p {
+    font-family: 'Caveat', cursive;
+    font-size: 19px;
+}
+
+/* =====================================
+   TEXTOS DE ESCENA
+===================================== */
+
+.intro,
+.instruction,
+.gift-instruction,
+.letter-instruction {
+    position: absolute;
+
+    z-index: 20;
+
+    text-align: center;
+
+    width: min(90%, 550px);
+
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.intro {
+    top: 5%;
+    transition: opacity .8s ease;
+}
+
+h1,
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    color: #f4dba6;
+}
+
+.intro h1 {
+    font-size: clamp(26px, 5vw, 42px);
+    margin-bottom: 18px;
+    line-height: 1.2;
+}
+
+.intro p,
+.instruction p {
+    font-size: 14px;
+    color: #e9dfca;
+}
+
+.instruction {
+    top: 5%;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: 1s;
+}
+
+.instruction.visible {
+    opacity: 1;
+}
+
+.instruction h2 {
+    font-size: clamp(23px, 4vw, 34px);
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+#counter {
+    display: block;
+
+    margin-top: 15px;
+
+    color: #e7c77f;
+
+    font-size: 13px;
+}
+
+.gift-instruction,
+.letter-instruction {
+    top: 7%;
+
+    opacity: 0;
+
+    transition: 1s;
+
+    pointer-events: none;
+}
+
+.gift-instruction.visible,
+.letter-instruction.visible {
+    opacity: 1;
+}
+
+.gift-instruction h2,
+.letter-instruction h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+/* =====================================
+   BOTONES
+===================================== */
+
+.main-button {
+    margin-top: 25px;
+
+    padding: 13px 38px;
+
+    border: 1px solid #d8b66e;
+
+    background: #735039;
+
+    color: #fff2d9;
+
+    font-family: inherit;
+
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.main-button:hover {
+    background: #a77a4a;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 0 20px #d9b66b55;
+}
+
+.main-button:focus-visible {
+    outline: 3px solid #ffe6a4;
+    outline-offset: 4px;
+}
+
+/* =====================================
+   MODAL DE MENSAJES
+===================================== */
+
+.message-modal,
+.letter-modal {
+    position: absolute;
+    inset: 0;
+
+    background: #090f0ddd;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 30;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: .5s;
+
+    padding: 20px;
+}
+
+.message-modal.visible,
+.letter-modal.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.message-card {
+    background: #f5e8ce;
+
+    color: #604632;
+
+    padding: 40px 30px;
+
+    border-radius: 5px;
+
+    width: min(100%, 420px);
+
+    text-align: center;
+
+    box-shadow: 0 0 40px #e8c67b33;
+
+    animation: appear .6s;
+}
+
+.message-card p {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 25px;
+
+    line-height: 1.6;
+}
+
+.small-star {
+    display: block;
+
+    font-size: 30px;
+
+    color: #b78a40;
+
+    margin-bottom: 20px;
+}
+
+/* =====================================
+   CARTA ABIERTA
+===================================== */
+
+.letter-content {
+    background:
+        repeating-linear-gradient(
+            transparent,
+            transparent 34px,
+            #c9b99555 35px
+        ),
+        #f8efd9;
+
+    border: 8px double #c5a36c;
+
+    border-radius: 3px;
+
+    color: #55402f;
+
+    width: min(100%, 650px);
+
+    max-height: 88vh;
+    max-height: 88dvh;
+
+    overflow-y: auto;
+
+    padding: 35px clamp(20px, 6vw, 55px);
+
+    box-shadow: 0 0 50px #e9c78355;
+
+    animation: appear .8s;
+}
+
+.letter-decoration {
+    text-align: center;
+
+    font-size: 28px;
+
+    margin-bottom: 10px;
+
+    color: #b78a40;
+}
+
+.letter-content h2 {
+    text-align: center;
+
+    font-family: 'Caveat', cursive;
+
+    font-size: 43px;
+
+    color: #80583c;
+
+    margin-bottom: 20px;
+}
+
+.letter-body p {
+    font-family: 'Caveat', cursive;
+
+    font-size: 23px;
+
+    line-height: 1.65;
+
+    color: #594331;
+
+    margin-bottom: 17px;
+}
+
+.letter-content .main-button {
+    display: block;
+    margin: 25px auto 0;
+}
+
+/* =====================================
+   ANIMACIONES
+===================================== */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   ZOOM DE CÁMARA
+===================================== */
+
+.scene.zoomed .tree-area {
+    transform: translate(-50%, -50%) scale(1.55);
+}
+
+.scene.zoomed .intro {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =====================================
+   ESCENA FINAL
+===================================== */
+
+.final-scene {
+    position: absolute;
+    inset: 0;
+
+    background: transparent;
+
+    z-index: 40;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 3s ease;
+}
+
+.final-scene.visible {
+    opacity: 1;
+}
+
+.final-message {
+    position: absolute;
+
+    top: 5%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: min(90%, 650px);
+
+    text-align: center;
+
+    opacity: 0;
+
+    transition: opacity 3s ease 1s;
+}
+
+.final-scene.visible .final-message {
+    opacity: 1;
+}
+
+.final-message p {
+    color: #ffe7ad;
+
+    font-family: 'Caveat', cursive;
+
+    font-size: clamp(35px, 6vw, 55px);
+
+    line-height: 1.35;
+
+    text-shadow:
+        0 0 15px #d8a84f,
+        0 0 30px #d8a84f;
+}
+
+/* =====================================
+   RESPONSIVE - CELULARES
+===================================== */
+
+@media (max-width: 600px) {
+
+    .window {
+        width: 125px;
+        height: 170px;
+
+        left: 5%;
+        top: 13%;
+    }
+
+    .fireplace {
+        width: 135px;
+        height: 125px;
+
+        right: 4%;
+        bottom: 17%;
+    }
+
+    .tree-area {
+        transform: translate(-50%, -50%) scale(.75);
+    }
+
+    .scene.zoomed .tree-area {
+        transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    .rug {
+        width: 280px;
+    }
+
+    .wall-frame {
+        width: 65px;
+        height: 90px;
+
+        border-width: 4px;
+    }
+
+    .frame-left {
+        left: 3%;
+        top: 40%;
+    }
+
+    .frame-right {
+        right: 3%;
+        top: 16%;
+    }
+
+    .frame-art span {
+        font-size: 23px;
+    }
+
+    .frame-art small {
+        font-size: 7px;
+    }
+
+    .christmas-wreath {
+        width: 55px;
+        height: 55px;
+
+        right: 24%;
+        top: 12%;
+
+        font-size: 18px;
+
+        border-width: 8px;
+    }
+
+    .wall-shelf {
+        width: 105px;
+
+        left: 3%;
+        bottom: 27%;
+
+        font-size: 17px;
+    }
+
+    .intro {
+        top: 5%;
+    }
+
+    .intro h1 {
+        font-size: 28px;
+    }
+
+    .instruction {
+        top: 4%;
+    }
+
+    .instruction h2 {
+        font-size: 24px;
+    }
+
+    .gift-instruction h2,
+    .letter-instruction h2 {
+        font-size: 25px;
+    }
+
+    .letter-body p {
+        font-size: 21px;
+    }
+
+    .letter-content {
+        padding: 25px 20px;
+    }
+
+    .letter-content h2 {
+        font-size: 39px;
+    }
+
+    .final-message {
+        top: 10%;
+    }
+
+    .final-message p {
+        font-size: 38px;
+    }
+}
+
+/* Pantallas pequeñas */
+
+@media (max-height: 650px) {
+    .tree-area {
+        transform: translate(-50%, -50%) scale(.8);
+    }
+
+    .scene.zoomed .tree-area {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .letter-content {
+        max-height: 82vh;
+        max-height: 82dvh;
+    }
+}
+
+/* Respeto a movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
